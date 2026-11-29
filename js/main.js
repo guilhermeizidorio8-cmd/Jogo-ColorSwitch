@@ -14,7 +14,14 @@ canvas.style.height = MUNDO_H + 'px';
 ctx.scale(dpr, dpr);                     // uma vez só! depois desenha em 960x540
 
 // Cria o personagem inicialmente e armazena em uma constante
-const player = criarJogador(100, 100); 
+const player = criarJogador(100, 100);
+
+// Cria os obstaculos do cenario
+const obstaculos = [
+    criarObstaculo(300, CHAO_Y - 40, 40, 40, '#a43bff'),
+    criarObstaculo(500, CHAO_Y - 60, 60, 60, '#2ea8ff'),
+    criarObstaculo(750, CHAO_Y - 40, 50, 40, '#f5c518')
+];
 
 // Verifacar a cor atual da tela
 const TEST_CORES = {
@@ -28,6 +35,16 @@ window.addEventListener('keydown', (e) => {
 
 function atualizar(dt) {
   atualizarJogador(player, dt);
+
+  const obstaculo = verificarColisoesObstaculos(
+        player,
+        obstaculos,
+        corAtual.bg
+    );
+
+    if (obstaculo) {
+        resolverColisao(player, obstaculo);
+    }
 }
 
 //Desenha o cenario e o personagem
@@ -37,6 +54,11 @@ function desenhar() {
 
   ctx.fillStyle = '#000';                     // chão: sempre preto
   ctx.fillRect(0, CHAO_Y, MUNDO_V, MUNDO_H - CHAO_Y);
+
+  // Desenha todos os obstaculos
+  for (const o of obstaculos) {
+    desenharObstaculo(ctx, o);
+  }
 
   desenharJogador(ctx, player);
 }
