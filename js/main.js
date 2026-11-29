@@ -18,7 +18,7 @@ const player = criarJogador(100, 100);
 
 // Verifacar a cor atual da tela
 const TEST_CORES = {
-  Digit0: CORES.neutra, Digit1: CORES.amarelo,
+  Digit4: CORES.neutra, Digit1: CORES.amarelo,
   Digit2: CORES.azul,    Digit3: CORES.roxo,
 };
 window.addEventListener('keydown', (e) => {
