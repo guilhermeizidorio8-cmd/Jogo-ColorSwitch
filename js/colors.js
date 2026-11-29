@@ -1,0 +1,9 @@
+//Arquivos para armazenar as cores principais pro codigo
+const CORES = {
+    neutra: {nome: 'neutra', bg: '#555555'},
+    amarelo: {nome: 'amarelo', bg: '#f5c518'},
+    azul: {nome: 'azul', bg: '#2ea8ff'},
+    roxo: {nome: 'roxo', bg: '#a43bff'}
+};
+
+let corAtual = CORES.neutra;

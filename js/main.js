@@ -1,0 +1,55 @@
+// Construi a tela e as informações geradas nela pegando as funcoes dos outros arquivos
+
+// tamanho da tela
+const MUNDO_V = 960, MUNDO_H = 540, CHAO_Y = 440;
+
+// Construcao do canvas basico
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+const dpr = window.devicePixelRatio || 1;
+canvas.width  = MUNDO_V * dpr; // adapta o tamanho do canvas para a tela atual do usuario.
+canvas.height = MUNDO_H * dpr;
+canvas.style.width  = MUNDO_V + 'px';    // faz o elementos visuais se adaptarem ao tamanho da tela
+canvas.style.height = MUNDO_H + 'px';
+ctx.scale(dpr, dpr);                     // uma vez só! depois desenha em 960x540
+
+// Cria o personagem inicialmente e armazena em uma constante
+const player = criarJogador(100, 100); 
+
+// Verifacar a cor atual da tela
+const TEST_CORES = {
+  Digit0: CORES.neutra, Digit1: CORES.amarelo,
+  Digit2: CORES.azul,    Digit3: CORES.roxo,
+};
+window.addEventListener('keydown', (e) => {
+  if (TEST_CORES[e.code]) corAtual = TEST_CORES[e.code];
+});
+
+
+function atualizar(dt) {
+  atualizarJogador(player, dt);
+}
+
+//Desenha o cenario e o personagem
+function desenhar() {
+  ctx.fillStyle = corAtual.bg;            // fundo muda com a cor
+  ctx.fillRect(0, 0, MUNDO_V, MUNDO_H);
+
+  ctx.fillStyle = '#000';                     // chão: sempre preto
+  ctx.fillRect(0, CHAO_Y, MUNDO_V, MUNDO_H - CHAO_Y);
+
+  desenharJogador(ctx, player);
+}
+
+/*Looping do jogo - funcao para atualizar a tema frequentemente verificando 
+o tempo entre cada uma das telas e fazendo o jogo se adaptar*/
+let last = null; // cria a variavel para armazenar o tempo do quadro anterior, comeca com NULL para nenhuma imagem
+function loop(now) {
+  if (last === null) last = now;
+  const dt = Math.min((now - last) / 1000, 0.05);
+  last = now;
+  atualizar(dt);
+  desenhar();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);

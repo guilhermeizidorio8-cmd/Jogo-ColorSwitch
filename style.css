@@ -1,0 +1,17 @@
+
+    html, body { 
+        margin: 0; 
+        height: 100%; 
+        background: #05060f; 
+        overflow: hidden; 
+    }
+    body { 
+        display: grid; 
+        place-items: center; 
+    }
+    canvas { 
+        display: block; 
+        outline: none; 
+        touch-action: none; 
+        box-shadow: 0 0 60px rgba(48, 48, 48, 0.6);
+     }
