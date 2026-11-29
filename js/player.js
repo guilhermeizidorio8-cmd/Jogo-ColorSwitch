@@ -21,7 +21,7 @@ function atualizarJogador(p, dt) {
     if(direita) {p.vx = MOVE_VELOCIDADE; p.facing = 1}
 
     //Pular
-    if ((keys['Space'] || keys['KeyW' || keys['ArrowUp']]) && p.onGround) {
+    if ((keys['Space'] || keys['KeyW'] || keys['ArrowUp']) && p.onGround) {
         p.vy = JUMP_VELOCIDADE;
         p.onGround = false;
     }
