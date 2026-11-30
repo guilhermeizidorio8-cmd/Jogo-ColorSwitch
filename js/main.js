@@ -1,4 +1,4 @@
-// Construi a tela e as informações geradas nela pegando as funcoes dos outros arquivos
+// Constroi a tela e as informações geradas nela pegando as funcoes dos outros arquivos
 
 // tamanho da tela
 const MUNDO_V = 960, MUNDO_H = 540, CHAO_Y = 440;
@@ -11,19 +11,27 @@ const ctx = canvas.getContext('2d');
 const dpr = window.devicePixelRatio || 1;
 canvas.width  = MUNDO_V * dpr; // adapta o tamanho do canvas para a tela atual do usuario.
 canvas.height = MUNDO_H * dpr;
-canvas.style.width  = MUNDO_V + 'px';    // faz o elementos visuais se adaptarem ao tamanho da tela
+canvas.style.width  = MUNDO_V + 'px';// faz o elementos visuais se adaptarem ao tamanho da tela
 canvas.style.height = MUNDO_H + 'px';
-ctx.scale(dpr, dpr);                     // uma vez só! depois desenha em 960x540
+ctx.scale(dpr, dpr); // Desenha em 960x540 mais bonito
 
 // Cria o personagem inicialmente e armazena em uma constante
-const player = criarJogador(100, 100);
+const player = criarJogador(20, CHAO_Y - 50);
 
-// Cria os obstaculos do cenario
-const obstaculos = [
-    criarObstaculo(300, CHAO_Y - 40, 40, 40, '#a43bff'),
-    criarObstaculo(500, CHAO_Y - 60, 60, 60, '#2ea8ff'),
-    criarObstaculo(750, CHAO_Y - 40, 50, 40, '#f5c518')
-];
+const obstaculos1 = [
+        criarObstaculo(300, CHAO_Y - 40, 40, 40, '#a43bff'),
+        criarObstaculo(500, CHAO_Y - 60, 60, 60, '#2ea8ff'),
+        criarObstaculo(750, CHAO_Y - 40, 50, 40, '#f5c518')
+    ];
+
+const obstaculos2 = [
+        criarObstaculo(0, CHAO_Y - 100, 800, 20, '#a43bff'),
+        criarObstaculo(200, CHAO_Y - 200, 800, 20, '#2ea8ff'),
+        criarObstaculo(0, CHAO_Y - 300, 800, 20, '#f5c518'),
+        criarObstaculo(780, CHAO_Y - 80, 20, 80, '#a43bff'),
+        criarObstaculo(200, CHAO_Y - 180, 20, 80, '#2ea8ff'),
+        criarObstaculo(780, CHAO_Y - 280, 20, 80, '#f5c518')
+    ];
 
 // Verifacar a cor atual da tela
 const TEST_CORES = {
@@ -56,15 +64,30 @@ window.addEventListener('keydown', (e) => {
 function atualizar(dt) {
   atualizarJogador(player, dt);
 
-  const obstaculo = verificarColisoesObstaculos(
-        player,
-        obstaculos,
-        corAtual.bg
-    );
+  /*Dentro do for para repetir a verificacao de colisao duas vezes e criar
+  todas as colisoes necessarias simultaneas*/
+  for(let i = 0; i < 4; i++) {
+    const obstaculo1 = verificarColisoesObstaculos(
+          player,
+          obstaculos1,
+          corAtual.bg
+      );
+    const obstaculo2 = verificarColisoesObstaculos(
+          player,
+          obstaculos2,
+          corAtual.bg
+      );
 
-    if (obstaculo) {
-        resolverColisao(player, obstaculo);
-    }
+      if(estado === 'tutorial'){
+        if (obstaculo1) {
+          resolverColisao(player, obstaculo1);
+        }
+      } else if (estado === 'fase1') {
+        if (obstaculo2) {
+          resolverColisao(player, obstaculo2);
+        }
+      }
+  } 
 }
 
 //Desenha o cenario e o personagem
@@ -74,12 +97,6 @@ function desenhar() {
 
   ctx.fillStyle = '#000'; // chão: sempre preto
   ctx.fillRect(0, CHAO_Y, MUNDO_V, MUNDO_H - CHAO_Y);
-
-  // Desenha todos os obstaculos
-  for (const o of obstaculos) {
-    desenharObstaculo(ctx, o);
-  }
-
   desenharJogador(ctx, player);
 }
 
@@ -106,6 +123,7 @@ else if (estado === 'tutorial') {
 else if (estado === 'fase1') {
   atualizar(dt);
   desenhar();
+  desenharTelaPrimeiraFase(ctx);
 }
 
   requestAnimationFrame(loop);

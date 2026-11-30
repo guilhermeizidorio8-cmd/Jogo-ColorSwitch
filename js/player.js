@@ -6,12 +6,14 @@ const MOVE_VELOCIDADE = 260;
 const JUMP_VELOCIDADE = -620; // O y cresce para baixo, por isso tem que ser nagativo para subir.
 const GRAVIDADE = 1800; // Positivo para puxar para baixo
 
-//Funcao que cria o player em uma coordenada x e y passada para a funcao, retornando as informacoes de como desenha-lo
+//Funcao que cria o player em uma coordenada x e y passada para a funcao, 
+// retornando as informacoes de como desenha-lo
 function criarJogador(x,y){
     return { x, y, w: 32, h: 48, vx: 0, vy: 0, onGround: false, facing: 1 };
 }
 
-//Funcao para atualizar o personagem conforme as intecaçoes dele com o cenario (andar, pular, etc), recebendo como parametro o personagem criado e o delta time
+//Funcao para atualizar o personagem conforme as intecaçoes dele com o cenario (andar, pular, etc), 
+// recebendo como parametro o personagem criado e o delta time
 function atualizarJogador(p, dt) {
     // Andar na Horizontal
     const esquerda = keys['KeyA'] || keys['ArrowLeft'];
@@ -50,14 +52,14 @@ function desenharJogador(ctx, p) {
   ctx.translate(p.x, p.y);          
 
   ctx.fillStyle = '#000';
-  ctx.fillRect(0, 0, p.w, p.h);     // corpo
+  ctx.fillRect(0, 0, p.w, p.h);
 
-  ctx.fillStyle = '#fff';           // olhos, deslocados para o lado que ele olha
+  ctx.fillStyle = '#fff';
   const shift = p.facing * 4;
   for (const ex of [10, 22]) {
     ctx.beginPath();
     ctx.arc(ex + shift, 14, 4, 0, Math.PI * 2);
     ctx.fill();
   }
-  ctx.restore();                    // devolve o canvas ao estado anterior
+  ctx.restore();
 }

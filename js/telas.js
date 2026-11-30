@@ -1,6 +1,8 @@
 /*Arquivo focado na construçao visual de cada tela individual do jogo*/ 
 
 const FONTE = '"Press Start 2P", monospace';
+const coloridas = [CORES.amarelo, CORES.azul, CORES.roxo, '#fff'];
+ 
 
 // Escreve um texto centralizado na horizontal da tela, na altura y
 function textoCentral(ctx, texto, y, tamanho, cor) {
@@ -29,7 +31,11 @@ function desenharTelaPrincipal(ctx, tempo) {
     ctx.fillStyle = 'rgba(0, 0, 0, 0.55)';
     ctx.fillRect(0, 150, MUNDO_V, 220);
     ctx.restore();
-    textoCentral(ctx, 'ColorSwitch', 200, 48, '#fff');
+    //Titulo Principal
+    textoCentral(ctx, 'ColorSwitch', 240, 48, '#fff');
+
+    //Instrucoes para processeguir
+    
     textoCentral(ctx, 'Pressione ENTER para começar', 320, 16, '#ccc');
 }
 
@@ -41,6 +47,12 @@ function desenharTelaTutorial(ctx) {
 
     ctx.fillStyle = 'rgba(0, 0, 0, 0.65)';
     ctx.fillRect(0, 0, MUNDO_V, 95);
+    // Cria os obstaculos do cenario
+   
+    // Desenha todos os obstaculos
+    for (const o of obstaculos1) {
+        desenharObstaculo(ctx, o);
+    }
 
     ctx.restore();
 
@@ -54,5 +66,20 @@ function desenharTelaTutorial(ctx) {
 
     // Instrucao da mecanica principal
     textoCentral(ctx, '1, 2, 3 e 4 - TROCAR A COR DO FUNDO', 85, 10, '#f5c518');
+    
+    //Instrucoes para processeguir - Pisca para chamar atencao
+    const duracao = 1.5;
+    const i = Math.floor(tempo / duracao) % coloridas.length; 
+    textoCentral(ctx, 'Pressione ENTER para continuar', 110, 10, coloridas[i].bg);
 
+}
+
+
+function desenharTelaPrimeiraFase(ctx){
+
+    textoCentral(ctx, 'Fase 1', 30, 20, '#fff');
+
+    for (const o of obstaculos2) {
+        desenharObstaculo(ctx, o);
+    }
 }
