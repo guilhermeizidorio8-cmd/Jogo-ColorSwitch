@@ -7,3 +7,6 @@ const CORES = {
 };
 
 let corAtual = CORES.neutra;
+
+const listaCores = Object.values(CORES);   
+
