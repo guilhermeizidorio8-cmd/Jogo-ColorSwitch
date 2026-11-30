@@ -32,3 +32,27 @@ function desenharTelaPrincipal(ctx, tempo) {
     textoCentral(ctx, 'ColorSwitch', 200, 48, '#fff');
     textoCentral(ctx, 'Pressione ENTER para começar', 320, 16, '#ccc');
 }
+
+// Desenha a tela de tutorial
+function desenharTelaTutorial(ctx) {
+
+    // Painel informativo na parte superior
+    ctx.save();
+
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.65)';
+    ctx.fillRect(0, 0, MUNDO_V, 95);
+
+    ctx.restore();
+
+    // Titulo
+    textoCentral(ctx, 'TUTORIAL', 20, 16, '#fff');
+
+    // Instrucoes de movimentacao
+    textoCentral(ctx, 'A / D ou SETAS - MOVIMENTAR', 45, 10, '#fff');
+
+    textoCentral(ctx, 'ESPACO / W / SETA CIMA - PULAR', 65, 10, '#fff');
+
+    // Instrucao da mecanica principal
+    textoCentral(ctx, '1, 2, 3 e 4 - TROCAR A COR DO FUNDO', 85, 10, '#f5c518');
+
+}

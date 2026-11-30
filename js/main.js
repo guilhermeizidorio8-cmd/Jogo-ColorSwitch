@@ -31,13 +31,24 @@ const TEST_CORES = {
   Digit2: CORES.azul,    Digit3: CORES.roxo,
 };
 window.addEventListener('keydown', (e) => {
-  if(estado === 'titulo') {
-    if(e.code === 'Enter') {
-    estado = 'jogo';
-    corAtual = CORES.neutra;
-    } 
+  // Sai da tela inicial e entra no tutorial
+  if (estado === 'titulo') {
+    if (e.code === 'Enter') {
+      estado = 'tutorial';
+      corAtual = CORES.neutra;
+    }
     return;
   }
+
+  // Sai do tutorial e inicia a primeira fase
+  if (estado === 'tutorial') {
+    if (TEST_CORES[e.code]) corAtual = TEST_CORES[e.code];
+    if (e.code === 'Enter') {
+      estado = 'fase1';
+    }
+    return;
+  }
+
   if (TEST_CORES[e.code]) corAtual = TEST_CORES[e.code];
 });
 
@@ -82,13 +93,21 @@ function loop(now) {
   const dt = Math.min((now - last) / 1000, 0.05);
   last = now;
   tempo += dt;
+  
   //constroi a Imagem
-  if(estado === 'titulo')
-    desenharTelaPrincipal(ctx, tempo);
-  else{
-    atualizar(dt);
-    desenhar();
-  }
+if (estado === 'titulo') {
+  desenharTelaPrincipal(ctx, tempo);
+}
+else if (estado === 'tutorial') {
+  atualizar(dt);
+  desenhar();
+  desenharTelaTutorial(ctx);
+}
+else if (estado === 'fase1') {
+  atualizar(dt);
+  desenhar();
+}
+
   requestAnimationFrame(loop);
 }
 document.fonts.load('16px "Press Strat 2P"')
