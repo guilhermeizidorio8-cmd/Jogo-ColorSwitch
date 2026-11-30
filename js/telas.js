@@ -1,10 +1,11 @@
-// Escreve um texto centralizado na horizontal da tela, na altura y
+/*Arquivo focado na construçao visual de cada tela individual do jogo*/ 
 
 const FONTE = '"Press Start 2P", monospace';
 
+// Escreve um texto centralizado na horizontal da tela, na altura y
 function textoCentral(ctx, texto, y, tamanho, cor) {
     ctx.save();
-    ctx.font = tamanho + 'px' + FONTE;
+    ctx.font = tamanho + 'px ' + FONTE;
     ctx.fillStyle = cor;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -12,10 +13,17 @@ function textoCentral(ctx, texto, y, tamanho, cor) {
     ctx.restore();
 }
 
-function desenharTitulo(ctx, tempo) {
+/*Funcao para aplicar a mudança de cor do fundo das telas de forma 
+ automatica (Necessario para a tela de Titulo e para a tela de carregamento)*/
+function fundoAnimado(ctx, tempo){
     const duracao = 1.5; // segundos por cor
-    const i = Math.floor(tempo / duracao) % listaCores.length;
+    const i = Math.floor(tempo / duracao) % listaCores.length; 
     ctx.fillStyle = listaCores[i].bg;
+}
+
+//Desenha a tela inicial do game
+function desenharTelaPrincipal(ctx, tempo) {
+    fundoAnimado(ctx, tempo);
     ctx.fillRect(0, 0, MUNDO_V, MUNDO_H);
     ctx.save();
     ctx.fillStyle = 'rgba(0, 0, 0, 0.55)';

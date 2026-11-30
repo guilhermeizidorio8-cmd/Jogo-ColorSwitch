@@ -8,5 +8,6 @@ const CORES = {
 
 let corAtual = CORES.neutra;
 
-const listaCores = Object.values(CORES);   
+// Cria como objeto a lista de cores
+const listaCores = Object.values(CORES); 
 

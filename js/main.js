@@ -2,6 +2,8 @@
 
 // tamanho da tela
 const MUNDO_V = 960, MUNDO_H = 540, CHAO_Y = 440;
+let estado = 'titulo';
+let tempo = 0;
 
 // Construcao do canvas basico
 const canvas = document.getElementById('gameCanvas');
@@ -29,6 +31,13 @@ const TEST_CORES = {
   Digit2: CORES.azul,    Digit3: CORES.roxo,
 };
 window.addEventListener('keydown', (e) => {
+  if(estado === 'titulo') {
+    if(e.code === 'Enter') {
+    estado = 'jogo';
+    corAtual = CORES.neutra;
+    } 
+    return;
+  }
   if (TEST_CORES[e.code]) corAtual = TEST_CORES[e.code];
 });
 
@@ -49,10 +58,10 @@ function atualizar(dt) {
 
 //Desenha o cenario e o personagem
 function desenhar() {
-  ctx.fillStyle = corAtual.bg;            // fundo muda com a cor
+  ctx.fillStyle = corAtual.bg; // fundo muda com a cor
   ctx.fillRect(0, 0, MUNDO_V, MUNDO_H);
 
-  ctx.fillStyle = '#000';                     // chão: sempre preto
+  ctx.fillStyle = '#000'; // chão: sempre preto
   ctx.fillRect(0, CHAO_Y, MUNDO_V, MUNDO_H - CHAO_Y);
 
   // Desenha todos os obstaculos
@@ -67,11 +76,21 @@ function desenhar() {
 o tempo entre cada uma das telas e fazendo o jogo se adaptar*/
 let last = null; // cria a variavel para armazenar o tempo do quadro anterior, comeca com NULL para nenhuma imagem
 function loop(now) {
+  //verifica se é o inicio
   if (last === null) last = now;
+  //Calcula o tempo entre uma tela e a outra
   const dt = Math.min((now - last) / 1000, 0.05);
   last = now;
-  atualizar(dt);
-  desenhar();
+  tempo += dt;
+  //constroi a Imagem
+  if(estado === 'titulo')
+    desenharTelaPrincipal(ctx, tempo);
+  else{
+    atualizar(dt);
+    desenhar();
+  }
   requestAnimationFrame(loop);
 }
-requestAnimationFrame(loop);
+document.fonts.load('16px "Press Strat 2P"')
+.catch(() => {})
+.then(() => requestAnimationFrame(loop));
