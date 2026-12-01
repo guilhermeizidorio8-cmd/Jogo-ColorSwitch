@@ -63,3 +63,14 @@ function desenharJogador(ctx, p) {
   }
   ctx.restore();
 }
+
+function reiniciarJogador() {
+    player.x = 20;
+    player.y = CHAO_Y - 50;
+
+    player.vx = 0;
+    player.vy = 0;
+
+    player.onGround = false;
+    player.facing = 1;
+}

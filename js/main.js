@@ -78,24 +78,13 @@ window.addEventListener('keydown', (e) => {
     if (TEST_CORES[e.code]) corAtual = TEST_CORES[e.code];
     if (e.code === 'Enter') {
       estado = 'fase1';
+      reiniciarJogador();
     }
     return;
   }
 
   if (TEST_CORES[e.code]) corAtual = TEST_CORES[e.code];
 });
-
-function reiniciarJogador() {
-    player.x = 20;
-    player.y = CHAO_Y - 50;
-
-    player.vx = 0;
-    player.vy = 0;
-
-    player.onGround = false;
-    player.facing = 1;
-}
-
 
 function atualizar(dt) {
 
