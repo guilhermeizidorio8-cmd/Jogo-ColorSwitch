@@ -19,9 +19,10 @@ ctx.scale(dpr, dpr); // Desenha em 960x540 mais bonito
 const player = criarJogador(20, CHAO_Y - 50);
 
 const obstaculos1 = [
-        criarObstaculo(300, CHAO_Y - 40, 40, 40, '#a43bff'),
-        criarObstaculo(500, CHAO_Y - 60, 60, 60, '#2ea8ff'),
-        criarObstaculo(750, CHAO_Y - 40, 50, 40, '#f5c518')
+        criarObstaculo(250, CHAO_Y - 40, 40, 40, '#f5c518'),
+        criarObstaculo(450, CHAO_Y - 60, 60, 60, '#2ea8ff'),
+        criarObstaculo(650, CHAO_Y - 40, 50, 40, '#a43bff'),
+        criarObstaculo(800, CHAO_Y - 15, 60, 15, '#e20101')
     ];
 
 const obstaculos2 = [
@@ -35,7 +36,8 @@ const obstaculos2 = [
 
 // Verifacar a cor atual da tela
 const TEST_CORES = {
-  Digit4: CORES.neutra, Digit1: CORES.amarelo,
+  Digit5: CORES.neutra,
+  Digit4: CORES.vermelho, Digit1: CORES.amarelo,
   Digit2: CORES.azul,    Digit3: CORES.roxo,
 };
 window.addEventListener('keydown', (e) => {
@@ -60,6 +62,16 @@ window.addEventListener('keydown', (e) => {
   if (TEST_CORES[e.code]) corAtual = TEST_CORES[e.code];
 });
 
+function reiniciarJogador() {
+    player.x = 20;
+    player.y = CHAO_Y - 50;
+
+    player.vx = 0;
+    player.vy = 0;
+
+    player.onGround = false;
+    player.facing = 1;
+}
 
 function atualizar(dt) {
   atualizarJogador(player, dt);
@@ -78,15 +90,29 @@ function atualizar(dt) {
           corAtual.bg
       );
 
-      if(estado === 'tutorial'){
+      
+    if (estado === 'tutorial') {
         if (obstaculo1) {
-          resolverColisao(player, obstaculo1);
+
+            if (obstaculo1.cor.toLowerCase() === '#e20101') {
+                reiniciarJogador();
+            } else {
+                resolverColisao(player, obstaculo1);
+            }
+
         }
-      } else if (estado === 'fase1') {
+    } else if (estado === 'fase1') {
         if (obstaculo2) {
-          resolverColisao(player, obstaculo2);
+
+            if (obstaculo2.cor.toLowerCase() === '#e20101') {
+                reiniciarJogador();
+            } else {
+                resolverColisao(player, obstaculo2);
+            }
+
         }
-      }
+    }
+
   } 
 }
 

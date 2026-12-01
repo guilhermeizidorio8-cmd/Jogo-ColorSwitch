@@ -1,7 +1,7 @@
 /*Arquivo focado na construçao visual de cada tela individual do jogo*/ 
 
 const FONTE = '"Press Start 2P", monospace';
-const coloridas = [CORES.amarelo, CORES.azul, CORES.roxo, '#fff'];
+const coloridas = [CORES.amarelo, CORES.azul, CORES.roxo, CORES.vermelho, '#fff'];
  
 
 // Escreve um texto centralizado na horizontal da tela, na altura y
@@ -65,7 +65,7 @@ function desenharTelaTutorial(ctx) {
     textoCentral(ctx, 'ESPACO / W / SETA CIMA - PULAR', 65, 10, '#fff');
 
     // Instrucao da mecanica principal
-    textoCentral(ctx, '1, 2, 3 e 4 - TROCAR A COR DO FUNDO', 85, 10, '#f5c518');
+    textoCentral(ctx, '1, 2, 3, 4 e 5 - TROCAR A COR DO FUNDO', 85, 10, '#f5c518');
     
     //Instrucoes para processeguir - Pisca para chamar atencao
     const duracao = 1.5;
