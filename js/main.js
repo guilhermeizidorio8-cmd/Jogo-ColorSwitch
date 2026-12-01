@@ -62,8 +62,8 @@ const obstaculos3 = [
     criarObstaculo(260, 325, 85, 14, '#f5c518'),
     criarObstaculo(450, 270, 85, 14, '#a43bff'),
     criarObstaculo(640, 215, 85, 14, '#e20101'),
-    criarObstaculo(640, 229, 85, 1, '#000'),
-    criarObstaculo(810, 160, 110, 14, '#000'),
+    criarObstaculo(640, 229, 85, 0.5, '#333'),
+    criarObstaculo(810, 160, 110, 14, '#333'),
     criarObstaculo(840, 40, 15, 120, '#2ea8ff')
 ];
 
