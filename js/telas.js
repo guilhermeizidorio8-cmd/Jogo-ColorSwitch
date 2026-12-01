@@ -138,6 +138,6 @@ function desenharTelaVitoria(ctx) {
 
     textoCentral(ctx, 'DÊ 10 PRA GENTE SE VOCÊ CURTIU!', 270, 16, '#f5c518', 1);
 
-    textoCentral(ctx, 'CONTINUA NA FEIRA DE PROFISSÕES...', 340, 12, '#aaa', 0);
+    textoCentral(ctx, 'CONTINUA NA FEIRA DE PROFISSÕES...', 340, 14, '#aaa', 0);
 }
 
