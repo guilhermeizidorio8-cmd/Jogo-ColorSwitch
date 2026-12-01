@@ -5,7 +5,7 @@ Projeto Final de Computação Gráfica (HTML5 Canvas 2D) — Prof. Almir David V
 ## Integrantes
 
 - Guilherme Izidorio Rocha dos Santos
-- Pedro Mendes
+- Pedro Henrique Mendes Oliveira
 
 ## Descrição
 
