@@ -74,7 +74,6 @@ function desenharTelaTutorial(ctx) {
 
 }
 
-
 function desenharTelaPrimeiraFase(ctx){
 
     textoCentral(ctx, 'Fase 1', 30, 20, '#fff');
@@ -82,4 +81,34 @@ function desenharTelaPrimeiraFase(ctx){
     for (const o of obstaculos1) {
         desenharObstaculo(ctx, o);
     }
+
+    desenharBandeira(ctx, bandeira1);
 }
+
+function desenharTelaSegundaFase(ctx) {
+
+    // Titulo da fase
+    textoCentral(ctx, 'Fase 2', 30, 20, '#fff');
+
+    // Desenha as paredes e plataformas
+    for (const o of obstaculos2) {
+        desenharObstaculo(ctx, o);
+    }
+
+    // Desenha a bandeira de chegada
+    desenharBandeira(ctx, bandeira2);
+}
+
+
+function desenharTelaTerceiraFase(ctx) {
+
+    ctx.fillStyle = '#222';
+    ctx.fillRect(0, 0, MUNDO_V, MUNDO_H);
+
+    textoCentral(ctx, 'ESSE FOI O NOSSO TRABALHO! :)', 200, 32, '#fff');
+
+    textoCentral(ctx, 'DÊ 10 PRA GENTE SE VOCÊ CURTIU!', 270, 16, '#f5c518');
+
+    textoCentral(ctx, 'CONTINUA NA FEIRA DE PROFISSÕES...', 340, 12, '#aaa');
+}
+

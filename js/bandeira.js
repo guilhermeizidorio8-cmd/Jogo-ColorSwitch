@@ -20,13 +20,10 @@ function desenharBandeira(ctx, b) {
     ctx.save();
 
     // Desenha o mastro
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = '#000';
     ctx.fillRect(b.x, b.y, b.mastroW, b.altura);
 
-    ctx.strokeStyle = '#222';
-    ctx.strokeRect(b.x, b.y, b.mastroW, b.altura);
-
-    // Desenha o triangulo branco
+    // Desenha a bandeira
     ctx.beginPath();
     ctx.moveTo(b.x + b.mastroW, b.y);
     ctx.lineTo(b.x + b.mastroW + b.largura,
@@ -37,9 +34,6 @@ function desenharBandeira(ctx, b) {
 
     ctx.fillStyle = '#ffffff';
     ctx.fill();
-
-    ctx.strokeStyle = '#222';
-    ctx.stroke();
 
     ctx.restore();
 }

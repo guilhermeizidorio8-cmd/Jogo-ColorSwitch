@@ -34,6 +34,29 @@ const obstaculos1 = [
         criarObstaculo(780, CHAO_Y - 280, 20, 80, '#f5c518')
     ];
 
+const obstaculos2 = [
+    // Paredes
+    criarObstaculo(180, 0, 18, CHAO_Y, '#a43bff'),
+    criarObstaculo(370, 0, 18, CHAO_Y, '#2ea8ff'),
+    criarObstaculo(560, 0, 18, CHAO_Y, '#f5c518'),
+    criarObstaculo(750, 0, 18, CHAO_Y, '#e20101'),
+
+    // Plataformas
+    criarObstaculo(70, 380, 85, 14, '#A43BFF'),
+    criarObstaculo(260, 325, 85, 14, '#f5c518'),
+    criarObstaculo(450, 270, 85, 14, '#a43bff'),
+    criarObstaculo(640, 215, 85, 14, '#e20101'),
+    criarObstaculo(640, 229, 85, 1, '#000'),
+    criarObstaculo(810, 160, 110, 14, '#000'),
+    criarObstaculo(840, 40, 15, 120, '#2ea8ff')
+];
+
+// Bandeira de chegada da fase 1
+const bandeira1 = criarBandeira(50, 92);
+
+// Bandeira de chegada da fase 2
+const bandeira2 = criarBandeira(900, 112);
+
 // Verifacar a cor atual da tela
 const TEST_CORES = {
   Digit5: CORES.neutra,
@@ -73,47 +96,70 @@ function reiniciarJogador() {
     player.facing = 1;
 }
 
+
 function atualizar(dt) {
-  atualizarJogador(player, dt);
 
-  /*Dentro do for para repetir a verificacao de colisao duas vezes e criar
-  todas as colisoes necessarias simultaneas*/
-  for(let i = 0; i < 4; i++) {
-    const obstaculoT = verificarColisoesObstaculos(
-          player,
-          obstaculosT,
-          corAtual.bg
-      );
-    const obstaculo1 = verificarColisoesObstaculos(
-          player,
-          obstaculos1,
-          corAtual.bg
-      );
+    atualizarJogador(player, dt);
 
-      
-    if (estado === 'tutorial') {
-        if (obstaculoT) {
+    // Verifica as colisoes dos obstaculos
+    for (let i = 0; i < 4; i++) {
 
-            if (obstaculoT.cor.toLowerCase() === '#e20101') {
-                reiniciarJogador();
-            } else {
-                resolverColisao(player, obstaculoT);
-            }
+        let obstaculo = null;
 
+        if (estado === 'tutorial') {
+            obstaculo = verificarColisoesObstaculos(
+                player,
+                obstaculosT,
+                corAtual.bg
+            );
         }
-    } else if (estado === 'fase1') {
-        if (obstaculo1) {
 
-            if (obstaculo1.cor.toLowerCase() === '#e20101') {
+        else if (estado === 'fase1') {
+            obstaculo = verificarColisoesObstaculos(
+                player,
+                obstaculos1,
+                corAtual.bg
+            );
+        }
+
+        else if (estado === 'fase2') {
+            obstaculo = verificarColisoesObstaculos(
+                player,
+                obstaculos2,
+                corAtual.bg
+            );
+        }
+
+        if (obstaculo) {
+            // Obstaculo vermelho reinicia o jogador
+            if (obstaculo.cor.toLowerCase() === '#e20101') {
                 reiniciarJogador();
+                break;
             } else {
-                resolverColisao(player, obstaculo1);
+                resolverColisao(player, obstaculo);
             }
-
         }
     }
 
-  } 
+    // Verifica se o jogador chegou nas bandeiras
+    if (estado === 'fase1' &&
+        verificarColisaoBandeira(player, bandeira1)
+    ) {
+        estado = 'fase2';
+        reiniciarJogador();
+        corAtual = CORES.neutra;
+        return;
+    }
+
+    if (
+        estado === 'fase2' &&
+        verificarColisaoBandeira(player, bandeira2)
+    ) {
+        estado = 'fase3';
+        reiniciarJogador();
+        corAtual = CORES.neutra;
+        return;
+    }
 }
 
 //Desenha o cenario e o personagem
@@ -150,6 +196,15 @@ else if (estado === 'fase1') {
   atualizar(dt);
   desenhar();
   desenharTelaPrimeiraFase(ctx);
+}
+else if (estado === 'fase2') {
+    atualizar(dt);
+    desenhar();
+    desenharTelaSegundaFase(ctx);
+}
+
+else if (estado === 'fase3') {
+    desenharTelaTerceiraFase(ctx);
 }
 
   requestAnimationFrame(loop);
