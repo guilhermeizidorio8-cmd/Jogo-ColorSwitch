@@ -65,7 +65,7 @@ function desenharTelaTutorial(ctx) {
     // Instrucoes de movimentacao
     textoCentral(ctx, 'A / D ou SETAS - MOVIMENTAR', 45, 10, '#fff', 1);
 
-    textoCentral(ctx, 'ESPACO / W / SETA CIMA - PULAR', 65, 10, '#fff');
+    textoCentral(ctx, 'ESPACO / W / SETA CIMA - PULAR', 65, 10, '#fff', 1);
 
     // Instrucao da mecanica principal
     textoCentral(ctx, '1, 2, 3, 4 e 5 - TROCAR A COR DO FUNDO', 85, 10, '#f5c518', 1);
