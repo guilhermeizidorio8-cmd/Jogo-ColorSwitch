@@ -5,18 +5,21 @@ const coloridas = [CORES.amarelo, CORES.azul, CORES.roxo, CORES.vermelho, '#fff'
  
 
 // Escreve um texto centralizado na horizontal da tela, na altura y
-function textoCentral(ctx, texto, y, tamanho, cor) {
+function textoCentral(ctx, texto, y, tamanho, cor, estilo) {
     ctx.save();
     ctx.font = tamanho + 'px ' + FONTE;
     ctx.fillStyle = cor;
+    ctx.strokeStyle = cor;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(texto, MUNDO_V / 2, y);
+    if(estilo === 1)
+        ctx.fillText(texto, MUNDO_V / 2, y);
+    else
+        ctx.strokeText(texto, MUNDO_V / 2, y)
     ctx.restore();
 }
 
-/*Funcao para aplicar a mudança de cor do fundo das telas de forma 
- automatica (Necessario para a tela de Titulo e para a tela de carregamento)*/
+// Funcao para aplicar a mudança de cor do fundo das telas de forma 
 function fundoAnimado(ctx, tempo){
     const duracao = 1.5; // segundos por cor
     const i = Math.floor(tempo / duracao) % listaCores.length; 
@@ -32,11 +35,11 @@ function desenharTelaPrincipal(ctx, tempo) {
     ctx.fillRect(0, 150, MUNDO_V, 220);
     ctx.restore();
     //Titulo Principal
-    textoCentral(ctx, 'ColorSwitch', 240, 48, '#fff');
+    textoCentral(ctx, 'ColorSwitch', 240, 48, '#fff', 1);
 
     //Instrucoes para processeguir
     
-    textoCentral(ctx, 'Pressione ENTER para começar', 320, 16, '#ccc');
+    textoCentral(ctx, 'Pressione ENTER para começar', 320, 16, '#ccc', 0);
 }
 
 // Desenha a tela de tutorial
@@ -57,26 +60,27 @@ function desenharTelaTutorial(ctx) {
     ctx.restore();
 
     // Titulo
-    textoCentral(ctx, 'TUTORIAL', 20, 16, '#fff');
+    textoCentral(ctx, 'TUTORIAL', 20, 16, '#fff', 1);
 
     // Instrucoes de movimentacao
-    textoCentral(ctx, 'A / D ou SETAS - MOVIMENTAR', 45, 10, '#fff');
+    textoCentral(ctx, 'A / D ou SETAS - MOVIMENTAR', 45, 10, '#fff', 1);
 
     textoCentral(ctx, 'ESPACO / W / SETA CIMA - PULAR', 65, 10, '#fff');
 
     // Instrucao da mecanica principal
-    textoCentral(ctx, '1, 2, 3, 4 e 5 - TROCAR A COR DO FUNDO', 85, 10, '#f5c518');
+    textoCentral(ctx, '1, 2, 3, 4 e 5 - TROCAR A COR DO FUNDO', 85, 10, '#f5c518', 1);
     
     //Instrucoes para processeguir - Pisca para chamar atencao
     const duracao = 1.5;
     const i = Math.floor(tempo / duracao) % coloridas.length; 
-    textoCentral(ctx, 'Pressione ENTER para continuar', 110, 10, coloridas[i].bg);
+    textoCentral(ctx, 'Pressione ENTER para continuar', 110, 10, coloridas[i].bg, 1);
+    textoCentral(ctx, 'Pressione ENTER para continuar', 110, 10, coloridas[i].bg, 0);
 
 }
 
 function desenharTelaPrimeiraFase(ctx){
 
-    textoCentral(ctx, 'Fase 1', 30, 20, '#fff');
+    textoCentral(ctx, 'Fase 1', 30, 20, '#fff', 1);
 
     for (const o of obstaculos1) {
         desenharObstaculo(ctx, o);
@@ -87,7 +91,7 @@ function desenharTelaPrimeiraFase(ctx){
 
 function desenharTelaSegundaFase(ctx) {
 
-    textoCentral(ctx, 'Fase 2', 30, 20, '#fff');
+    textoCentral(ctx, 'Fase 2', 30, 20, '#fff', 1);
 
     for (const o of obstaculos2) {
         desenharObstaculo(ctx, o);
@@ -100,7 +104,7 @@ function desenharTelaSegundaFase(ctx) {
 function desenharTelaTerceiraFase(ctx) {
 
     // Titulo da fase
-    textoCentral(ctx, 'Fase 3', 30, 20, '#fff');
+    textoCentral(ctx, 'Fase 3', 30, 20, '#fff', 1);
 
     // Desenha as paredes e plataformas
     for (const o of obstaculos3) {
@@ -114,7 +118,7 @@ function desenharTelaTerceiraFase(ctx) {
 function desenharTelaQuartaFase(ctx) {
 
     // Titulo da fase
-    textoCentral(ctx, 'Fase 4', 30, 20, '#fff');
+    textoCentral(ctx, 'Fase 4', 30, 20, '#fff', 1);
 
     // Desenha as paredes e plataformas
     for (const o of obstaculos4) {
@@ -130,10 +134,10 @@ function desenharTelaVitoria(ctx) {
     ctx.fillStyle = '#222';
     ctx.fillRect(0, 0, MUNDO_V, MUNDO_H);
 
-    textoCentral(ctx, 'ESSE FOI O NOSSO TRABALHO! :)', 200, 32, '#fff');
+    textoCentral(ctx, 'ESSE FOI O NOSSO TRABALHO! :)', 200, 32, '#fff', 1);
 
-    textoCentral(ctx, 'DÊ 10 PRA GENTE SE VOCÊ CURTIU!', 270, 16, '#f5c518');
+    textoCentral(ctx, 'DÊ 10 PRA GENTE SE VOCÊ CURTIU!', 270, 16, '#f5c518', 1);
 
-    textoCentral(ctx, 'CONTINUA NA FEIRA DE PROFISSÕES...', 340, 12, '#aaa');
+    textoCentral(ctx, 'CONTINUA NA FEIRA DE PROFISSÕES...', 340, 12, '#aaa', 0);
 }
 

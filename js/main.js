@@ -276,6 +276,6 @@ else if (estado === 'vitoria') {
 
   requestAnimationFrame(loop);
 }
-document.fonts.load('16px "Press Strat 2P"')
+document.fonts.load('16px "Press Start 2P"')
 .catch(() => {})
 .then(() => requestAnimationFrame(loop));
