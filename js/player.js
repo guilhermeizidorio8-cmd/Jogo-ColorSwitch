@@ -64,9 +64,13 @@ function desenharJogador(ctx, p) {
   ctx.restore();
 }
 
+// Pontos iniciais por fase (as fases que nao estao aqui usam o padrao)
+const SPAWNS = { fase4: { x: 20, y: 312 } };
+
 function reiniciarJogador() {
-    player.x = 20;
-    player.y = CHAO_Y - 50;
+    const s = SPAWNS[estado] || { x: 20, y: CHAO_Y - 50 };
+    player.x = s.x;
+    player.y = s.y;
 
     player.vx = 0;
     player.vy = 0;

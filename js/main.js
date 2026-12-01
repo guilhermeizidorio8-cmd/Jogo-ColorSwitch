@@ -35,6 +35,22 @@ const obstaculos1 = [
 ];
 
 const obstaculos2 = [
+    // Plataformas em sequência ascendente
+    criarObstaculo(120, 380, 110, 14, '#333333'),
+    criarObstaculo(270, 325, 110, 14, '#333333'),
+    criarObstaculo(420, 270, 110, 14, '#333333'),
+    criarObstaculo(570, 215, 110, 14, '#333333'),
+    criarObstaculo(720, 160, 110, 14, '#333333'),
+
+    // Barreiras coloridas
+    criarObstaculo(240, 270, 18, 90, '#a43bff'),
+    criarObstaculo(390, 215, 18, 90, '#2ea8ff'),
+    criarObstaculo(540, 160, 18, 90, '#f5c518'),
+    criarObstaculo(690, 105, 18,90, '#e20101')
+];
+
+// Obstáculos da fase 3
+const obstaculos3 = [
     // Paredes
     criarObstaculo(180, 0, 18, CHAO_Y, '#a43bff'),
     criarObstaculo(370, 0, 18, CHAO_Y, '#2ea8ff'),
@@ -51,26 +67,31 @@ const obstaculos2 = [
     criarObstaculo(840, 40, 15, 120, '#2ea8ff')
 ];
 
-// Obstáculos da fase 3
-const obstaculos3 = [
-    // Plataformas em sequência ascendente
-    criarObstaculo(120, 380, 110, 14, '#333333'),
-    criarObstaculo(270, 325, 110, 14, '#333333'),
-    criarObstaculo(420, 270, 110, 14, '#333333'),
-    criarObstaculo(570, 215, 110, 14, '#333333'),
-    criarObstaculo(720, 160, 110, 14, '#333333'),
+const obstaculos4 = [
+    // Vermelho no chao inteiro
+    criarObstaculo(0, CHAO_Y - 15, 960, 15, '#e20101'),
 
-    // Barreiras coloridas
-    criarObstaculo(240, 290, 18, 90, '#a43bff'),
-    criarObstaculo(390, 235, 18, 90, '#2ea8ff'),
-    criarObstaculo(540, 180, 18, 90, '#f5c518'),
-    criarObstaculo(690, 125, 18, 90, '#e20101')
+    // Trecho 1
+    criarObstaculo(0, 360, 110, 14, '#333333'),
+    criarObstaculo(190, 230, 16, 195, '#f5c518'),
+
+    // Trecho 2
+    criarObstaculo(260, 360, 110, 14, '#333333'),
+    criarObstaculo(450, 320, 50, 100, '#f5c518'),
+    criarObstaculo(600, 180, 16, 230, '#a43bff'),
+    criarObstaculo(690, 360, 110, 14, '#a43bff'),
+
+    // Trecho 3
+    criarObstaculo(820, 360, 140, 14, '#333333'),
+    criarObstaculo(820, 190, 16, 150, '#2ea8ff')
 ];
 
 // Bandeiras de chegada
 const bandeira1 = criarBandeira(50, 92);
-const bandeira2 = criarBandeira(900, 112);
-const bandeira3 = criarBandeira(880, 112);
+const bandeira2 = criarBandeira(880, 112);
+const bandeira3 = criarBandeira(900, 112);
+const bandeira4 = criarBandeira(900, 312);
+
 
 // Verifacar a cor atual da tela
 const TEST_CORES = {
@@ -140,6 +161,12 @@ function atualizar(dt) {
               obstaculos3, 
               corAtual.bg);
         }
+        else if (estado === 'fase4') {
+             obstaculo = verificarColisoesObstaculos(
+              player, 
+              obstaculos4, 
+              corAtual.bg);
+        }
 
         if (obstaculo) {
             // Obstaculo vermelho reinicia o jogador
@@ -175,10 +202,19 @@ function atualizar(dt) {
     if (estado === 'fase3' && 
       verificarColisaoBandeira(player, bandeira3)
     ) {
+        estado = 'fase4';
+        reiniciarJogador();
+        corAtual = CORES.neutra;
+        return;
+    } 
+
+    if (estado === 'fase4' && 
+      verificarColisaoBandeira(player, bandeira4)
+    ) {
     estado = 'vitoria';
     reiniciarJogador();
     return;
-}
+    }
 }
 
 //Desenha o cenario e o personagem
@@ -226,6 +262,11 @@ else if (estado === 'fase3') {
     atualizar(dt);
     desenhar();
     desenharTelaTerceiraFase(ctx);
+}
+else if (estado === 'fase4') {
+    atualizar(dt);
+    desenhar();
+    desenharTelaQuartaFase(ctx);
 }
 
 else if (estado === 'vitoria') {

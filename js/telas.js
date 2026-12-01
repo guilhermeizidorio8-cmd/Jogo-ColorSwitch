@@ -87,26 +87,42 @@ function desenharTelaPrimeiraFase(ctx){
 
 function desenharTelaSegundaFase(ctx) {
 
-    // Titulo da fase
     textoCentral(ctx, 'Fase 2', 30, 20, '#fff');
 
-    // Desenha as paredes e plataformas
     for (const o of obstaculos2) {
         desenharObstaculo(ctx, o);
     }
 
-    // Desenha a bandeira de chegada
     desenharBandeira(ctx, bandeira2);
+    
 }
 
 function desenharTelaTerceiraFase(ctx) {
+
+    // Titulo da fase
     textoCentral(ctx, 'Fase 3', 30, 20, '#fff');
 
+    // Desenha as paredes e plataformas
     for (const o of obstaculos3) {
         desenharObstaculo(ctx, o);
     }
 
+    // Desenha a bandeira de chegada
     desenharBandeira(ctx, bandeira3);
+}
+
+function desenharTelaQuartaFase(ctx) {
+
+    // Titulo da fase
+    textoCentral(ctx, 'Fase 4', 30, 20, '#fff');
+
+    // Desenha as paredes e plataformas
+    for (const o of obstaculos4) {
+        desenharObstaculo(ctx, o);
+    }
+
+    // Desenha a bandeira de chegada
+    desenharBandeira(ctx, bandeira4);
 }
 
 function desenharTelaVitoria(ctx) {
