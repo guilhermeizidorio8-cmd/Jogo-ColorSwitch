@@ -19,20 +19,20 @@ ctx.scale(dpr, dpr); // Desenha em 960x540 mais bonito
 const player = criarJogador(20, CHAO_Y - 50);
 
 const obstaculosT = [
-        criarObstaculo(250, CHAO_Y - 40, 40, 40, '#f5c518'),
-        criarObstaculo(450, CHAO_Y - 60, 60, 60, '#2ea8ff'),
-        criarObstaculo(650, CHAO_Y - 40, 50, 40, '#a43bff'),
-        criarObstaculo(800, CHAO_Y - 15, 60, 15, '#e20101')
-    ];
+    criarObstaculo(250, CHAO_Y - 40, 40, 40, '#f5c518'),
+    criarObstaculo(450, CHAO_Y - 60, 60, 60, '#2ea8ff'),
+    criarObstaculo(650, CHAO_Y - 40, 50, 40, '#a43bff'),
+    criarObstaculo(800, CHAO_Y - 15, 60, 15, '#e20101')
+];
 
 const obstaculos1 = [
-        criarObstaculo(0, CHAO_Y - 100, 800, 20, '#a43bff'),
-        criarObstaculo(200, CHAO_Y - 200, 800, 20, '#2ea8ff'),
-        criarObstaculo(0, CHAO_Y - 300, 800, 20, '#f5c518'),
-        criarObstaculo(780, CHAO_Y - 80, 20, 80, '#a43bff'),
-        criarObstaculo(200, CHAO_Y - 180, 20, 80, '#2ea8ff'),
-        criarObstaculo(780, CHAO_Y - 280, 20, 80, '#f5c518')
-    ];
+    criarObstaculo(0, CHAO_Y - 100, 800, 20, '#a43bff'),
+    criarObstaculo(200, CHAO_Y - 200, 800, 20, '#2ea8ff'),
+    criarObstaculo(0, CHAO_Y - 300, 800, 20, '#f5c518'),
+    criarObstaculo(780, CHAO_Y - 80, 20, 80, '#a43bff'),
+    criarObstaculo(200, CHAO_Y - 180, 20, 80, '#2ea8ff'),
+    criarObstaculo(780, CHAO_Y - 280, 20, 80, '#f5c518')
+];
 
 const obstaculos2 = [
     // Paredes
@@ -51,11 +51,26 @@ const obstaculos2 = [
     criarObstaculo(840, 40, 15, 120, '#2ea8ff')
 ];
 
-// Bandeira de chegada da fase 1
-const bandeira1 = criarBandeira(50, 92);
+// Obstáculos da fase 3
+const obstaculos3 = [
+    // Plataformas em sequência ascendente
+    criarObstaculo(120, 380, 110, 14, '#333333'),
+    criarObstaculo(270, 325, 110, 14, '#333333'),
+    criarObstaculo(420, 270, 110, 14, '#333333'),
+    criarObstaculo(570, 215, 110, 14, '#333333'),
+    criarObstaculo(720, 160, 110, 14, '#333333'),
 
-// Bandeira de chegada da fase 2
+    // Barreiras coloridas
+    criarObstaculo(240, 290, 18, 90, '#a43bff'),
+    criarObstaculo(390, 235, 18, 90, '#2ea8ff'),
+    criarObstaculo(540, 180, 18, 90, '#f5c518'),
+    criarObstaculo(690, 125, 18, 90, '#e20101')
+];
+
+// Bandeiras de chegada
+const bandeira1 = criarBandeira(50, 92);
 const bandeira2 = criarBandeira(900, 112);
+const bandeira3 = criarBandeira(880, 112);
 
 // Verifacar a cor atual da tela
 const TEST_CORES = {
@@ -119,6 +134,13 @@ function atualizar(dt) {
             );
         }
 
+        else if (estado === 'fase3') {
+             obstaculo = verificarColisoesObstaculos(
+              player, 
+              obstaculos3, 
+              corAtual.bg);
+        }
+
         if (obstaculo) {
             // Obstaculo vermelho reinicia o jogador
             if (obstaculo.cor.toLowerCase() === '#e20101') {
@@ -149,6 +171,14 @@ function atualizar(dt) {
         corAtual = CORES.neutra;
         return;
     }
+
+    if (estado === 'fase3' && 
+      verificarColisaoBandeira(player, bandeira3)
+    ) {
+    estado = 'vitoria';
+    reiniciarJogador();
+    return;
+}
 }
 
 //Desenha o cenario e o personagem
@@ -193,7 +223,14 @@ else if (estado === 'fase2') {
 }
 
 else if (estado === 'fase3') {
+    atualizar(dt);
+    desenhar();
     desenharTelaTerceiraFase(ctx);
+}
+
+else if (estado === 'vitoria') {
+    desenhar();
+    desenharTelaVitoria(ctx);
 }
 
   requestAnimationFrame(loop);

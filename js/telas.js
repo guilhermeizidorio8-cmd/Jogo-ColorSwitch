@@ -99,8 +99,17 @@ function desenharTelaSegundaFase(ctx) {
     desenharBandeira(ctx, bandeira2);
 }
 
-
 function desenharTelaTerceiraFase(ctx) {
+    textoCentral(ctx, 'Fase 3', 30, 20, '#fff');
+
+    for (const o of obstaculos3) {
+        desenharObstaculo(ctx, o);
+    }
+
+    desenharBandeira(ctx, bandeira3);
+}
+
+function desenharTelaVitoria(ctx) {
 
     ctx.fillStyle = '#222';
     ctx.fillRect(0, 0, MUNDO_V, MUNDO_H);
