@@ -50,7 +50,7 @@ function desenharTelaTutorial(ctx) {
     // Cria os obstaculos do cenario
    
     // Desenha todos os obstaculos
-    for (const o of obstaculos1) {
+    for (const o of obstaculosT) {
         desenharObstaculo(ctx, o);
     }
 
@@ -79,7 +79,7 @@ function desenharTelaPrimeiraFase(ctx){
 
     textoCentral(ctx, 'Fase 1', 30, 20, '#fff');
 
-    for (const o of obstaculos2) {
+    for (const o of obstaculos1) {
         desenharObstaculo(ctx, o);
     }
 }

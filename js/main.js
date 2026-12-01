@@ -18,14 +18,14 @@ ctx.scale(dpr, dpr); // Desenha em 960x540 mais bonito
 // Cria o personagem inicialmente e armazena em uma constante
 const player = criarJogador(20, CHAO_Y - 50);
 
-const obstaculos1 = [
+const obstaculosT = [
         criarObstaculo(250, CHAO_Y - 40, 40, 40, '#f5c518'),
         criarObstaculo(450, CHAO_Y - 60, 60, 60, '#2ea8ff'),
         criarObstaculo(650, CHAO_Y - 40, 50, 40, '#a43bff'),
         criarObstaculo(800, CHAO_Y - 15, 60, 15, '#e20101')
     ];
 
-const obstaculos2 = [
+const obstaculos1 = [
         criarObstaculo(0, CHAO_Y - 100, 800, 20, '#a43bff'),
         criarObstaculo(200, CHAO_Y - 200, 800, 20, '#2ea8ff'),
         criarObstaculo(0, CHAO_Y - 300, 800, 20, '#f5c518'),
@@ -79,35 +79,35 @@ function atualizar(dt) {
   /*Dentro do for para repetir a verificacao de colisao duas vezes e criar
   todas as colisoes necessarias simultaneas*/
   for(let i = 0; i < 4; i++) {
+    const obstaculoT = verificarColisoesObstaculos(
+          player,
+          obstaculosT,
+          corAtual.bg
+      );
     const obstaculo1 = verificarColisoesObstaculos(
           player,
           obstaculos1,
           corAtual.bg
       );
-    const obstaculo2 = verificarColisoesObstaculos(
-          player,
-          obstaculos2,
-          corAtual.bg
-      );
 
       
     if (estado === 'tutorial') {
+        if (obstaculoT) {
+
+            if (obstaculoT.cor.toLowerCase() === '#e20101') {
+                reiniciarJogador();
+            } else {
+                resolverColisao(player, obstaculoT);
+            }
+
+        }
+    } else if (estado === 'fase1') {
         if (obstaculo1) {
 
             if (obstaculo1.cor.toLowerCase() === '#e20101') {
                 reiniciarJogador();
             } else {
                 resolverColisao(player, obstaculo1);
-            }
-
-        }
-    } else if (estado === 'fase1') {
-        if (obstaculo2) {
-
-            if (obstaculo2.cor.toLowerCase() === '#e20101') {
-                reiniciarJogador();
-            } else {
-                resolverColisao(player, obstaculo2);
             }
 
         }
